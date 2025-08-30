@@ -1,0 +1,61 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>org.acme</groupId>
+    <artifactId>my-service-config</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <name>my-service-config</name>
+    <packaging>jar</packaging>
+
+    <properties>
+        <environments>${project.build.directory}</environments>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+            <plugin>
+                <groupId>com.soebes.maven.plugins</groupId>
+                <artifactId>iterator-maven-plugin</artifactId>
+                <version>0.5.1</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>iterator</goal>
+                        </goals>
+                        <configuration>
+                            <items>
+                                <item>dev</item>
+                                <item>qa</item>
+                            </items>
+                            <pluginExecutors>
+                                <pluginExecutor>
+                                    <plugin>
+                                        <groupId>org.apache.maven.plugins</groupId>
+                                        <artifactId>maven-assembly-plugin</artifactId>
+                                        <version>3.7.1</version>
+                                    </plugin>
+                                    <goal>single</goal>
+                                    <configuration>
+                                        <attach>false</attach>
+                                        <appendAssemblyId>false</appendAssemblyId>
+                                        <finalName>${project.artifactId}-${item}-${project.version}</finalName>
+                                        <descriptors>
+                                            <descriptor>${project.basedir}/src/main/assembly/dist.xml</descriptor>
+                                        </descriptors>
+                                    </configuration>
+                                </pluginExecutor>
+                            </pluginExecutors>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
