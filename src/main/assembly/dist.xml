@@ -11,14 +11,14 @@
 
     <fileSets>
         <fileSet>
-            <directory>${project.build.directory}/classes/properties/${item}</directory>
+            <directory>${project.basedir}/src/main/resources/properties/${item}</directory>
             <outputDirectory>/</outputDirectory>
             <includes>
                 <include>application.properties</include>
             </includes>
         </fileSet>
         <fileSet>
-            <directory>${project.build.directory}/classes/properties/${item}/jsons</directory>
+            <directory>${project.basedir}/src/main/resources/properties/${item}/jsons</directory>
             <outputDirectory>/jsons</outputDirectory>
         </fileSet>
     </fileSets>
