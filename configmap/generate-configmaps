@@ -1,0 +1,48 @@
+#!/bin/bash
+set -e
+
+ENVS=("dev" "qa")
+CONFIG_MAP_DIR=$(dirname "$0")
+PARENT_DIR="$(cd "$CONFIG_MAP_DIR/.." && pwd)"
+RESOURCES_DIR="$PARENT_DIR/src/main/resources/properties"
+CONFIG_MAP_BASE_FILE="$CONFIG_MAP_DIR/configmap-base.yaml"
+TARGET_DIR="target"
+
+for ENV in "${ENVS[@]}"; do
+    ENV_DIR="$TARGET_DIR/$ENV"
+    mkdir -p "$ENV_DIR"
+
+    YAML_FILE="$ENV_DIR/resources.yaml"
+
+    {
+        cat "$CONFIG_MAP_BASE_FILE" > "$YAML_FILE"
+
+        # Add application.properties
+        PROP_FILE="$RESOURCES_DIR/$ENV/application.properties"
+        if [ -f "$PROP_FILE" ]; then
+            echo "  application-${ENV}.properties: |"
+            sed 's/^/    /' "$PROP_FILE"
+            echo ""  # Add newline after properties
+        fi
+
+        # Add JSON files as separate entries
+        JSON_DIR="$RESOURCES_DIR/$ENV/jsons"
+        if [ -d "$JSON_DIR" ]; then
+            for JSON_FILE in "$JSON_DIR"/*.json; do
+                [ -f "$JSON_FILE" ] || continue
+                FILENAME=$(basename "$JSON_FILE")
+                echo "  $FILENAME: |"
+                sed 's/^/    /' "$JSON_FILE"
+                echo ""  # Add newline after each JSON
+            done
+        fi
+
+    } >> "$YAML_FILE"
+
+    echo "Created configmap for $ENV at $YAML_FILE"
+
+    # Write Maven coordinates passed by exec-maven-plugin
+    echo -n "$1" > "$ENV_DIR/group"
+    echo -n "$2" > "$ENV_DIR/artifact"
+    echo -n "$3" > "$ENV_DIR/version"
+done

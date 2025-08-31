@@ -1,4 +1,11 @@
 {
   "city": "Wroclaw",
-  "country": "Poland"
+  "country": "Poland",
+  "towns": [
+    "town1",
+    "town2"
+  ],
+  "map": {
+    "key1": "value1"
+  }
 }

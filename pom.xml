@@ -4,21 +4,20 @@
 
     <groupId>org.acme</groupId>
     <artifactId>my-service-config</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>${revision}</version>
     <name>my-service-config</name>
     <packaging>pom</packaging>
 
+    <modules>
+        <module>configmap</module>
+    </modules>
+
     <properties>
-        <environments>${project.build.directory}</environments>
+        <revision>1.0.0-SNAPSHOT</revision>
     </properties>
 
     <build>
         <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.13.0</version>
-            </plugin>
             <plugin>
                 <groupId>com.soebes.maven.plugins</groupId>
                 <artifactId>iterator-maven-plugin</artifactId>
